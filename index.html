@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Escape</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="menu">
+        <h1>CRYPTO ESCAPE</h1>
+        <p>Decifre os segredos. Encontre a saída.</p>
+
+        <div class="botoes">
+            <button id="iniciar">Iniciar jogo</button>
+            <button id="tutorial">Como jogar</button>
+            <button id="creditos">Créditos</button>
+        </div>
+    </main>
+
+    <dialog id="janelaCreditos">
+
+        <h2>Créditos</h2>
+
+        <p>Desenvolvido por:</p>
+
+        <p>Gabriel Fonseca</p>
+        <p>Eduardo do Amaral</p>
+        <p>Murilo</p>
+
+        <h3>Projeto Serious Game</h3>
+
+        <p>Ciência da Computação - CESUPA</p>
+        <p>Resolução Discreta de Problemas</p>
+        <p>Professor: Pedro Girotto</p>
+
+        <button id="fecharCreditos">Voltar ao menu</button>
+
+    </dialog>
+
+    <dialog id="janelaTutorial">
+
+        <h2>Como jogar</h2>
+
+        <h3>Objetivo</h3>
+
+        <p>
+            Você está preso em um laboratório secreto.
+            Explore as salas, encontre pistas e decifre
+            mensagens para desbloquear as portas e escapar.
+        </p>
+
+        <h3>Controles</h3>
+
+        <p>W - Andar para cima</p>
+        <p>A - Andar para esquerda</p>
+        <p>S - Andar para baixo</p>
+        <p>D - Andar para direita</p>
+        <p>E - Interagir com objetos</p>
+        <p>H - Consultar o tutorial durante o jogo</p>
+
+        <h3>Cifra de Vigenère</h3>
+
+        <p>
+            A Cifra de Vigenère utiliza uma palavra-chave
+            para criptografar e descriptografar mensagens.
+            Cada letra possui um valor entre 0 e 25.
+        </p>
+
+        <div class="alfabeto">
+            A=0 B=1 C=2 D=3 E=4 F=5 G=6 H=7 I=8
+            J=9 K=10 L=11 M=12 N=13 O=14 P=15 Q=16
+            R=17 S=18 T=19 U=20 V=21 W=22 X=23 Y=24 Z=25
+        </div>
+
+        <h3>Criptografia</h3>
+
+        <h3>Como criptografar?</h3>
+
+        <p>C = (M + K) % 26</p>
+
+        <p>
+            Para criptografar, some o valor da letra da mensagem
+            com o valor da letra da chave.
+        </p>
+
+        <p>
+            Se o resultado for maior ou igual a 26,
+            subtraia 26. Caso contrário, mantenha o valor.
+        </p>
+
+        <h4>Exemplo 1 - Resultado menor que 26</h4>
+
+        <p>
+            Mensagem: F = 5<br>
+            Chave: D = 3<br>
+            Cálculo: 5 + 3 = 8<br>
+            Resultado: I
+        </p>
+
+        <h4>Exemplo 2 - Resultado maior ou igual a 26</h4>
+
+        <p>
+            Mensagem: S = 18<br>
+            Chave: M = 12<br>
+            Cálculo: 18 + 12 = 30<br>
+            Como 30 é maior que 26, fazemos 30 - 26 = 4.<br>
+            Resultado: E
+        </p>
+
+        <h3>Como descriptografar?</h3>
+
+        <p>M = (C - K + 26) % 26</p>
+
+        <p>
+            Para descriptografar, subtraia o valor da letra
+            da chave do valor da letra criptografada.
+        </p>
+
+        <p>
+            Se o resultado for negativo, some 26.
+            Caso contrário, mantenha o valor.
+        </p>
+
+        <h4>Exemplo 1 - Resultado positivo</h4>
+
+        <p>
+            Mensagem criptografada: T = 19<br>
+            Chave: D = 3<br>
+            Cálculo: 19 - 3 = 16<br>
+            Resultado: Q
+        </p>
+
+        <h4>Exemplo 2 - Resultado negativo</h4>
+
+        <p>
+            Mensagem criptografada: E = 4<br>
+            Chave: M = 12<br>
+            Cálculo: 4 - 12 = -8<br>
+            Como o resultado é negativo, fazemos -8 + 26 = 18.<br>
+            Resultado: S
+        </p>
+
+        <h3>Como utilizar a chave?</h3>
+
+        <p>
+            Quando a chave for menor que a mensagem,
+            repita suas letras até completar o tamanho
+            da mensagem original.
+        </p>
+
+        <table>
+            <tr>
+                <th>Mensagem</th>
+                <td>P</td>
+                <td>O</td>
+                <td>R</td>
+                <td>T</td>
+                <td>A</td>
+            </tr>
+            <tr>
+                <th>Chave</th>
+                <td>M</td>
+                <td>A</td>
+                <td>R</td>
+                <td>M</td>
+                <td>A</td>
+            </tr>
+            <tr>
+                <th>Criptografada</th>
+                <td>B</td>
+                <td>O</td>
+                <td>I</td>
+                <td>F</td>
+                <td>A</td>
+            </tr>
+        </table>
+
+        <p>
+            M = Mensagem original<br>
+            K = Chave secreta<br>
+            C = Mensagem criptografada<br>
+            % = Resto da divisão
+        </p>
+
+        <button id="fecharTutorial">Voltar ao menu</button>
+
+    </dialog>
+
+    <section id="jogo" hidden>
+
+        <h2 id="nomeFase"></h2>
+
+        <canvas id="canvas" width="800" height="480"></canvas>
+
+        <p>WASD para movimentar | E para interagir | H para tutorial</p>
+
+        <p id="mensagem"></p>
+
+        <div id="inventario">
+            <h3>Inventário</h3>
+            <ul id="listaItens">
+                <li>Nenhum item coletado.</li>
+            </ul>
+        </div>
+
+        <dialog id="terminal">
+            <h2>Terminal de Segurança</h2>
+
+            <div id="statusCombate" hidden>
+                <p id="vidasJogador"></p>
+                <p id="vidasRival"></p>
+                <p id="numeroRodada"></p>
+            </div>
+
+            <p id="instrucaoTerminal">
+                Descriptografe a mensagem para liberar a saída.
+            </p>
+
+            <h3 id="codigoCriptografado"></h3>
+
+            <form id="formTerminal">
+                <input type="text" id="resposta" placeholder="Digite a mensagem decifrada" autocomplete="off">
+
+                <button type="submit">Desbloquear</button>
+            </form>
+
+            <p id="feedbackTerminal"></p>
+
+            <button id="fecharTerminal">Fechar</button>
+        </dialog>
+
+    </section>
+
+    <section id="telaResultado" hidden>
+
+        <div id="iconeResultado"></div>
+
+        <h1 id="tituloResultado"></h1>
+
+        <p id="mensagemResultado"></p>
+
+        <p id="subtituloResultado"></p>
+
+        <div class="botoes">
+            <button id="jogarNovamente">Jogar novamente</button>
+            <button id="voltarMenu">Voltar ao menu</button>
+        </div>
+
+    </section>
+
+    <script src="criptografia.js"></script>
+    <script src="fases.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

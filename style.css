@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080e17;
+    color: #e8edf2;
+    font-family: monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#menu {
+    text-align: center;
+}
+
+h1 {
+    font-size: 60px;
+    color: #00e5cc;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #00e5cc50;
+}
+
+p {
+    font-size: 18px;
+    color: #94a3b8;
+    margin-top: 15px;
+}
+
+.botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 40px auto 0;
+    width: 280px;
+}
+
+button {
+    padding: 15px;
+    background-color: #172333;
+    color: #00e5cc;
+    border: 1px solid #00e5cc;
+    font-family: monospace;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #00e5cc;
+    color: #080e17;
+    box-shadow: 0 0 15px #00e5cc50;
+}
+
+#jogo {
+    text-align: center;
+    width: 804px;
+    max-width: 95vw;
+}
+
+#jogo h2 {
+    color: #00e5cc;
+    margin-bottom: 20px;
+}
+
+canvas {
+    background-color: #172333;
+    border: 2px solid #00e5cc;
+    max-width: 95vw;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+#mensagem {
+    color: #00e5cc;
+    font-size: 16px;
+    min-height: 40px;
+    margin-top: 20px;
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+#terminal {
+    position: fixed;
+    margin: auto;
+    padding: 30px;
+    width: 450px;
+    max-width: 90vw;
+    background-color: #080e17;
+    color: #e8edf2;
+    border: 2px solid #00e5cc;
+    text-align: center;
+}
+
+#terminal::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+#codigoCriptografado {
+    font-size: 36px;
+    color: #00e5cc;
+    letter-spacing: 8px;
+    margin: 25px 0;
+}
+
+#terminal input {
+    width: 100%;
+    padding: 12px;
+    background-color: #172333;
+    border: 1px solid #00e5cc;
+    color: white;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+}
+
+#terminal button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#feedbackTerminal {
+    min-height: 25px;
+    font-size: 16px;
+}
+
+/* tutorial */
+
+#janelaTutorial {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 650px;
+    max-width: 90vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    background-color: #080e17;
+    color: #e8edf2;
+    border: 2px solid #00e5cc;
+}
+
+#janelaTutorial::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+#janelaTutorial h2 {
+    color: #00e5cc;
+    font-size: 30px;
+    text-align: center;
+}
+
+#janelaTutorial h3 {
+    color: #00e5cc;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+#janelaTutorial p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.alfabeto {
+    background-color: #172333;
+    border: 1px solid #334155;
+    padding: 15px;
+    margin-top: 15px;
+    line-height: 2;
+    word-spacing: 8px;
+}
+
+#janelaTutorial table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+#janelaTutorial th,
+#janelaTutorial td {
+    border: 1px solid #334155;
+    padding: 12px;
+    text-align: center;
+}
+
+#janelaTutorial th {
+    color: #00e5cc;
+    background-color: #172333;
+}
+
+#fecharTutorial {
+    width: 100%;
+    margin-top: 25px;
+}
+
+#janelaTutorial h4 {
+    color: #e8edf2;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+#inventario {
+    background-color: #172333;
+    border: 1px solid #00e5cc;
+    padding: 15px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+#inventario h3 {
+    color: #00e5cc;
+    margin-bottom: 10px;
+}
+
+#listaItens {
+    list-style: none;
+}
+
+#listaItens li {
+    padding: 8px;
+    background-color: #080e17;
+    margin-top: 5px;
+    border-left: 3px solid #00e5cc;
+}
+
+#janelaCreditos {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 30px;
+    width: 450px;
+    max-width: 90vw;
+    background-color: #080e17;
+    color: #e8edf2;
+    border: 2px solid #00e5cc;
+    text-align: center;
+}
+
+#janelaCreditos::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+#janelaCreditos h2,
+#janelaCreditos h3 {
+    color: #00e5cc;
+    margin-top: 20px;
+}
+
+#fecharCreditos {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* Telas de vitória e derrota */
+
+#telaResultado {
+    text-align: center;
+    width: 650px;
+    max-width: 90vw;
+    padding: 50px 20px;
+    border: 2px solid #00e5cc;
+    background-color: #080e17;
+}
+
+#iconeResultado {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+#tituloResultado {
+    font-size: 60px;
+    letter-spacing: 5px;
+}
+
+#mensagemResultado {
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+#subtituloResultado {
+    font-size: 16px;
+    color: #64748b;
+}
+
+#telaResultado.derrota {
+    border-color: #ef4444;
+    box-shadow: 0 0 40px #ef444420;
+}
+
+#telaResultado.derrota h1 {
+    color: #ef4444;
+    text-shadow: 0 0 20px #ef444450;
+}
+
+#telaResultado.derrota button {
+    color: #ef4444;
+    border-color: #ef4444;
+}
+
+#telaResultado.derrota button:hover {
+    background-color: #ef4444;
+    color: #080e17;
+    box-shadow: 0 0 15px #ef444450;
+}
+
+#telaResultado.vitoria {
+    border-color: #00e5cc;
+    box-shadow: 0 0 40px #00e5cc20;
+}
